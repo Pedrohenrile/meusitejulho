@@ -1,0 +1,374 @@
+<!-- comunidade.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunidade - Spider-Man Official</title>
+  <link rel="stylesheet" href="style.css">
+
+
+  <style>
+   
+
+    
+
+    .section-head h2 {
+      font-size: 2.4rem;
+      color: #e60023;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 40px;
+    }
+
+    .community-grid {
+
+      
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .community-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      transform: scale(1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .community-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(255,0,50,0.8);
+    }
+
+    .community-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.8);
+      transition: filter 0.3s ease;
+    }
+
+    .community-card:hover img {
+      filter: brightness(1);
+    }
+
+    .community-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 15px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.8));
+      text-align: center;
+    }
+
+    .community-info h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .community-info span {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #e60023;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      background: #111;
+      color: #aaa;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #e60023;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <style>
+    :root{
+      --red:#e53935;
+      --dark-red:#b71c1c;
+      --blue:#0b5482;
+      --bg:#08121a;
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.03);
+      --accent:#ffd54f;
+      --radius:14px;
+      --nav-height:72px;
+      --transition: all 300ms cubic-bezier(.2,.9,.2,1);
+    }
+    header{
+      position:relative;
+      height:var(--nav-height);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding:12px 20px;
+      backdrop-filter: blur(6px) saturate(120%);
+      background: linear-gradient(180deg, var(--glass), var(--glass-2));
+      border-radius:0 0 18px 18px;
+      box-shadow: 0 6px 30px rgba(2,6,12,0.55), inset 0 1px 0 rgba(255,255,255,0.02);
+      margin:18px;
+      z-index:10;
+    }
+
+    .brand{display:flex;align-items:center;gap:14px;cursor:pointer;text-decoration:none;color:inherit}
+    .logo-wrap{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--dark-red));box-shadow: 0 6px 18px rgba(229,57,53,0.18), 0 2px 0 rgba(255,255,255,0.03) inset;transform:rotate(-6deg);}
+    .logo-svg{width:34px;height:34px}
+    .brand h1{font-size:18px;letter-spacing:0.6px}
+    .brand p{font-size:12px;opacity:0.9;margin-top:2px}
+
+    nav{display:flex;align-items:center;gap:18px;}
+    .nav-links{display:flex;gap:12px;background:transparent;padding:10px;border-radius:12px;align-items:center}
+    .nav-links a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px;--hover: rgba(255,255,255,0.04);transition: var(--transition);}
+    .nav-links a:hover{background:var(--hover);transform:translateY(-3px)}
+    .cta{background: linear-gradient(90deg,var(--accent),#ffd27a);color:#08121a;padding:8px 12px;border-radius:10px;font-weight:700;box-shadow:0 6px 20px rgba(255,213,79,0.12);}
+
+    .menu-btn{width:52px;height:52px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;transition: var(--transition);margin-left:6px;}
+    .burger{width:22px;height:18px;position:relative;display:block}
+    .burger span{position:absolute;left:0;right:0;height:3px;border-radius:6px;background:linear-gradient(90deg,#fff,#ffd7a8);transition:var(--transition)}
+    .burger span:nth-child(1){top:0}
+    .burger span:nth-child(2){top:7.5px}
+    .burger span:nth-child(3){bottom:0}
+
+    .menu-btn[aria-expanded="true"] .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+    .menu-btn[aria-expanded="true"] .burger span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .menu-btn[aria-expanded="true"] .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+    .menu-panel{position:fixed;inset:0;padding:28px;background:linear-gradient(180deg, rgba(2,6,12,0.95), rgba(4,16,26,1));backdrop-filter: blur(6px);opacity:0;pointer-events:none;transition:var(--transition);z-index:999;}
+    .menu-panel.open{opacity:1;pointer-events:auto;     menu-panel{position:fixed;inset:0;padding:28px;background:linear-gradient(180deg, rgba(2,6,12,0.95), rgba(4,16,26,1));backdrop-filter: blur(6px);opacity:0;pointer-events:none;transition:var(--transition);z-index:999;}
+    .menu-panel.open{opacity:1;pointer-events:auto}}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:920px;margin:60px auto}
+    .menu-item{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,0.03);transition:var(--transition);}
+    .menu-item:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,12,0.55)}
+    .menu-item svg{width:40px;height:40px;flex-shrink:0}
+    .menu-item h3{font-size:16px;margin-bottom:4px}
+    .menu-item p{font-size:13px;opacity:0.8}
+
+    @media (max-width:900px){.nav-links{display:none}}
+    @media (min-width:901px){.menu-btn{display:none}.menu-panel{display:none}}
+
+    .spider-web{position:absolute;right:12px;top:calc(var(--nav-height) + 6px);opacity:0.08;transform:rotate(12deg);pointer-events:none;filter:blur(0.2px)}
+
+    a:focus, button:focus{outline:3px solid rgba(255,213,79,0.12);outline-offset:3px}
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="index.html">
+      <div class="logo-wrap">
+        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2c-.8 0-1.6.1-2.4.4l-.3.1.8 1.6c.4-.1.9-.1 1.4-.1 2.7 0 4.6 1.7 5.2 3.8.6 2.1-.1 4-.7 4.9-.4.6-1 1.1-1.6 1.4l1.3 1.6c1.4-.8 2.6-2 3.4-3.6 1.6-3.2.1-7.2-3.1-8.8C17.8 2.6 14.9 2 12 2z" fill="#fff" opacity="0.95"/>
+        </svg>
+      </div>
+      <div>
+<h2>Spider-Man</h2>
+   
+      </div>
+    </a>
+
+    <nav>
+      <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="peronagens.html">Personagens</a>
+        <a href="quadrinhos.html">HQs</a>
+        <a href="filmes.html">Filmes</a>
+        <a href="loja.html" class="cta">Loja</a>
+        <a href="jogos.html">Jogos</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false">
+        <span class="burger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </nav>
+    <svg class="spider-web" width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.9" stroke="#fff" stroke-width="0.7"><circle cx="110" cy="110" r="100" stroke-opacity="0.08" /></g></svg>
+  </header>
+
+  <div id="menuPanel" class="menu-panel">
+    <div class="menu-grid">
+         <a class="menu-item" href="index.html"><h3>Voltar ao início</h3></a>
+      <a class="menu-item" href="peronagens.html"><h3>Personagens</h3></a>
+      <a class="menu-item" href="quadrinhos.html"><h3>HQs</h3></a>
+      <a class="menu-item" href="filmes.html"><h3>Filmes</h3></a>
+      <a class="menu-item" href="loja.html"><h3>Loja</h3></a>
+      <a class="menu-item" href="jogos.html"><h3>Jogos</h3></a>
+   
+    </div>
+  </div>
+
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPanel = document.getElementById('menuPanel');
+    const conteudo = document.getElementById('conteudo');
+
+    function openMenu(){
+      menuBtn.setAttribute('aria-expanded','true');
+      menuPanel.classList.add('open');
+      conteudo.style.display = 'none';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu(){
+      menuBtn.setAttribute('aria-expanded','false');
+      menuPanel.classList.remove('open');
+      conteudo.style.display = '';
+      document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', ()=>{
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      if(expanded) closeMenu(); else openMenu();
+    });
+
+    document.addEventListener('keydown',(e)=>{ if(e.key === 'Escape') closeMenu(); });
+  </script>
+
+
+
+
+
+
+
+
+
+
+  <!-- Seção Comunidade -->
+  <section class="community-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Comunidade Spider-Man</h2>
+        <p>Participe, crie conteúdos e junte-se ao multiverso dos fãs do Homem-Aranha</p>
+      </div>
+
+      <div class="community-grid">
+        <!-- Fórum -->
+        <a href="https://www.reddit.com/r/Spiderman/" target="_blank" class="community-card">
+          <img src="spider1.jpg" alt="Fórum Spider-Man">
+          <div class="community-info">
+            <h3>Fórum de Discussões</h3>
+            <span>Interativo</span>
+          </div>
+        </a>
+
+        <!-- Quizzes -->
+        <a href="https://www.quizexpo.com/spider-man-quiz-which-spider-man-are-you/" target="_blank" class="community-card">
+          <img src="inteligente.jpg" alt="Quizzes Spider-Man">
+          <div class="community-info">
+            <h3>Quizzes & Jogos</h3>
+            <span>Diversão</span>
+          </div>
+        </a>
+
+        <!-- Fanarts -->
+        <a href="https://www.deviantart.com/tag/spiderman" target="_blank" class="community-card">
+          <img src="aranha.jpg" alt="Fanarts Spider-Man">
+          <div class="community-info">
+            <h3>Fanarts</h3>
+            <span>Arte</span>
+          </div>
+        </a>
+
+        <!-- Notícias -->
+        <a href="https://www.marvel.com/articles/tag/spider-man" target="_blank" class="community-card">
+          <img src="noticias.jpg" alt="Notícias Spider-Man">
+          <div class="community-info">
+            <h3>Notícias & Lançamentos</h3>
+            <span>Atualizações</span>
+          </div>
+        </a>
+
+        <!-- Eventos -->
+        <a href="https://comic-con.org/" target="_blank" class="community-card">
+          <img src="roupaspider.jpg" alt="Eventos Spider-Man">
+          <div class="community-info">
+            <h3>Eventos e Cosplays</h3>
+            <span>Comunitário</span>
+          </div>
+        </a>
+
+        <!-- Memes -->
+        <a href="https://knowyourmeme.com/memes/subcultures/spider-man" target="_blank" class="community-card">
+          <img src="spidermnem.jpg" alt="Memes Spider-Verse">
+          <div class="community-info">
+            <h3>Memes do Spider-Verse</h3>
+            <span>Humor</span>
+          </div>
+        </a>
+
+        <!-- Dicas -->
+        <a href="https://www.marvel.com/comics/characters/1009610/spider-man" target="_blank" class="community-card">
+          <img src="dicas.jpg" alt="Dicas de HQs Spider-Man">
+          <div class="community-info">
+            <h3>Dicas de HQs & Filmes</h3>
+            <span>Informativo</span>
+          </div>
+        </a>
+
+        <!-- Fan Clubs -->
+        <a href="https://www.facebook.com/groups/spidermanfans/" target="_blank" class="community-card">
+          <img src="clubes.jpg" alt="Fan Clubs Spider-Man">
+          <div class="community-info">
+            <h3>Fan Clubs</h3>
+            <span>Interativo</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span>&copy; 2025 Spider-Man Official</span> <br>
+    <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a>
+  </footer>
+
+  <!-- Animações JS -->
+  <script>
+    // Efeito de fade-in ao rolar a página
+    const cards = document.querySelectorAll('.community-card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => {
+      card.style.opacity = 0;
+      card.style.transform = "translateY(40px)";
+      card.style.transition = "all 0.8s ease";
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>

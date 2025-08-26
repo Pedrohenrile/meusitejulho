@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HQs - Spider-Man Official</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+
+
+
+
+  <style>
+   
+
+    
+
+    .section-head h2 {
+      font-size: 2.4rem;
+      color: #e60023;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 40px;
+    }
+
+    .community-grid {
+
+      
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .community-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      transform: scale(1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .community-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(255,0,50,0.8);
+    }
+
+    .community-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.8);
+      transition: filter 0.3s ease;
+    }
+
+    .community-card:hover img {
+      filter: brightness(1);
+    }
+
+    .community-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 15px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.8));
+      text-align: center;
+    }
+
+    .community-info h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .community-info span {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #e60023;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      background: #111;
+      color: #aaa;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #e60023;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <style>
+    :root{
+      --red:#e53935;
+      --dark-red:#b71c1c;
+      --blue:#0b5482;
+      --bg:#08121a;
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.03);
+      --accent:#ffd54f;
+      --radius:14px;
+      --nav-height:72px;
+      --transition: all 300ms cubic-bezier(.2,.9,.2,1);
+    }
+    header{
+      position:relative;
+      height:var(--nav-height);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding:12px 20px;
+      backdrop-filter: blur(6px) saturate(120%);
+      background: linear-gradient(180deg, var(--glass), var(--glass-2));
+      border-radius:0 0 18px 18px;
+      box-shadow: 0 6px 30px rgba(2,6,12,0.55), inset 0 1px 0 rgba(255,255,255,0.02);
+      margin:18px;
+      z-index:10;
+    }
+
+    .brand{display:flex;align-items:center;gap:14px;cursor:pointer;text-decoration:none;color:inherit}
+    .logo-wrap{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--dark-red));box-shadow: 0 6px 18px rgba(229,57,53,0.18), 0 2px 0 rgba(255,255,255,0.03) inset;transform:rotate(-6deg);}
+    .logo-svg{width:34px;height:34px}
+    .brand h1{font-size:18px;letter-spacing:0.6px}
+    .brand p{font-size:12px;opacity:0.9;margin-top:2px}
+
+    nav{display:flex;align-items:center;gap:18px;}
+    .nav-links{display:flex;gap:12px;background:transparent;padding:10px;border-radius:12px;align-items:center}
+    .nav-links a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px;--hover: rgba(255,255,255,0.04);transition: var(--transition);}
+    .nav-links a:hover{background:var(--hover);transform:translateY(-3px)}
+    .cta{background: linear-gradient(90deg,var(--accent),#ffd27a);color:#08121a;padding:8px 12px;border-radius:10px;font-weight:700;box-shadow:0 6px 20px rgba(255,213,79,0.12);}
+
+    .menu-btn{width:52px;height:52px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;transition: var(--transition);margin-left:6px;}
+    .burger{width:22px;height:18px;position:relative;display:block}
+    .burger span{position:absolute;left:0;right:0;height:3px;border-radius:6px;background:linear-gradient(90deg,#fff,#ffd7a8);transition:var(--transition)}
+    .burger span:nth-child(1){top:0}
+    .burger span:nth-child(2){top:7.5px}
+    .burger span:nth-child(3){bottom:0}
+
+    .menu-btn[aria-expanded="true"] .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+    .menu-btn[aria-expanded="true"] .burger span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .menu-btn[aria-expanded="true"] .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+    .menu-panel{position:fixed;inset:0;padding:28px;background:linear-gradient(180deg, rgba(2,6,12,0.95), rgba(4,16,26,1));backdrop-filter: blur(6px);opacity:0;pointer-events:none;transition:var(--transition);z-index:999;}
+    .menu-panel.open{opacity:1;pointer-events:auto;     menu-panel{position:fixed;inset:0;padding:28px;background:linear-gradient(180deg, rgba(2,6,12,0.95), rgba(4,16,26,1));backdrop-filter: blur(6px);opacity:0;pointer-events:none;transition:var(--transition);z-index:999;}
+    .menu-panel.open{opacity:1;pointer-events:auto}}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:920px;margin:60px auto}
+    .menu-item{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,0.03);transition:var(--transition);}
+    .menu-item:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,12,0.55)}
+    .menu-item svg{width:40px;height:40px;flex-shrink:0}
+    .menu-item h3{font-size:16px;margin-bottom:4px}
+    .menu-item p{font-size:13px;opacity:0.8}
+
+    @media (max-width:900px){.nav-links{display:none}}
+    @media (min-width:901px){.menu-btn{display:none}.menu-panel{display:none}}
+
+    .spider-web{position:absolute;right:12px;top:calc(var(--nav-height) + 6px);opacity:0.08;transform:rotate(12deg);pointer-events:none;filter:blur(0.2px)}
+
+    a:focus, button:focus{outline:3px solid rgba(255,213,79,0.12);outline-offset:3px}
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="index.html">
+      <div class="logo-wrap">
+        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2c-.8 0-1.6.1-2.4.4l-.3.1.8 1.6c.4-.1.9-.1 1.4-.1 2.7 0 4.6 1.7 5.2 3.8.6 2.1-.1 4-.7 4.9-.4.6-1 1.1-1.6 1.4l1.3 1.6c1.4-.8 2.6-2 3.4-3.6 1.6-3.2.1-7.2-3.1-8.8C17.8 2.6 14.9 2 12 2z" fill="#fff" opacity="0.95"/>
+        </svg>
+      </div>
+      <div>
+<h2>Spider-Man</h2>
+   
+      </div>
+    </a>
+
+    <nav>
+      <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="peronagens.html">Personagens</a>
+        <a href="quadrinhos.html">HQs</a>
+        <a href="filmes.html">Filmes</a>
+        <a href="loja.html" class="cta">Loja</a>
+        <a href="jogos.html">Jogos</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false">
+        <span class="burger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </nav>
+    <svg class="spider-web" width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.9" stroke="#fff" stroke-width="0.7"><circle cx="110" cy="110" r="100" stroke-opacity="0.08" /></g></svg>
+  </header>
+
+  <div id="menuPanel" class="menu-panel">
+    <div class="menu-grid">
+         <a class="menu-item" href="index.html"><h3>Voltar ao início</h3></a>
+      <a class="menu-item" href="peronagens.html"><h3>Personagens</h3></a>
+      <a class="menu-item" href="quadrinhos.html"><h3>HQs</h3></a>
+      <a class="menu-item" href="filmes.html"><h3>Filmes</h3></a>
+      <a class="menu-item" href="loja.html"><h3>Loja</h3></a>
+      <a class="menu-item" href="jogos.html"><h3>Jogos</h3></a>
+   
+    </div>
+  </div>
+
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPanel = document.getElementById('menuPanel');
+    const conteudo = document.getElementById('conteudo');
+
+    function openMenu(){
+      menuBtn.setAttribute('aria-expanded','true');
+      menuPanel.classList.add('open');
+      conteudo.style.display = 'none';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu(){
+      menuBtn.setAttribute('aria-expanded','false');
+      menuPanel.classList.remove('open');
+      conteudo.style.display = '';
+      document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', ()=>{
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      if(expanded) closeMenu(); else openMenu();
+    });
+
+    document.addEventListener('keydown',(e)=>{ if(e.key === 'Escape') closeMenu(); });
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <br>
+
+  <h1 class="h1">Homem-Aranha HQs</h1>
+
+
+  <div class="intro-hqs">
+    <p>
+      Desde sua primeira aparição em <b>Amazing Fantasy #15 (1962)</b>, o Homem-Aranha se tornou um dos heróis
+      mais populares da Marvel. Ao longo das décadas, suas histórias em quadrinhos exploraram não só grandes
+      batalhas contra vilões icônicos, mas também os dilemas pessoais de Peter Parker.
+    </p>
+    <p>
+      Entre as séries mais marcantes estão <i>The Amazing Spider-Man</i>, <i>Ultimate Spider-Man</i> e arcos
+      inesquecíveis como <b>A Noite em que Gwen Stacy Morreu</b> e <b>Guerra Civil</b>. As HQs do Aranha seguem
+      conquistando fãs de todas as idades com ação, humor e emoção.
+    </p>
+  </div>
+  <br><br><br>
+
+  <p class="spider-p">Recentes e Clássicas</p>
+
+
+  <div class="grid-ha">
+    <!-- Amazing Spider-Man #1 -->
+    <a href="https://www.marvel.com/comics/issue/1/amazing-spider-man-1963" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="spidermanaaa.jpg" alt="Amazing Spider-Man #1"></div>
+      <div class="body-ha">
+        <h3>Amazing Spider-Man #1</h3>
+        <p>O início das aventuras de Peter Parker.</p>
+        <span class="tag-ha">Clássica</span>
+      </div>
+    </a>
+
+    <!-- Ultimate Spider-Man #1 -->
+    <a href="https://www.marvel.com/comics/issue/1/ultimate-spider-man-2000-1" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="h12.jpg" alt="Ultimate Spider-Man #1"></div>
+      <div class="body-ha">
+        <h3>Ultimate Spider-Man #1</h3>
+        <p>Versão moderna do início do Homem-Aranha.</p>
+        <span class="tag-ha">Moderna</span>
+      </div>
+    </a>
+
+    <!-- Spider-Man: Blue -->
+    <a href="https://www.marvel.com/comics/series/1260/spider-man-blue-2002" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="spidermanblue.jpg" alt="Spider-Man: Blue"></div>
+      <div class="body-ha">
+        <h3>Spider-Man: Blue</h3>
+        <p>Uma história emocional sobre Peter e Gwen.</p>
+        <span class="tag-ha">Especial</span>
+      </div>
+    </a>
+
+    <!-- Spider-Verse -->
+    <a href="https://www.marvel.com/comics/series/20672/spider-verse-2014" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="h1.jpg" alt="Spider-Verse"></div>
+      <div class="body-ha">
+        <h3>Spider-Verse</h3>
+        <p>Todos os Homens-Aranha do multiverso juntos.</p>
+        <span class="tag-ha">Evento</span>
+      </div>
+    </a>
+
+    <!-- The Night Gwen Stacy Died -->
+    <a href="https://www.marvel.com/comics/issue/121/the-amazing-spider-man-121" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="grew.jpg" alt="The Night Gwen Stacy Died"></div>
+      <div class="body-ha">
+        <h3>The Night Gwen Stacy Died</h3>
+        <p>Momento trágico na vida de Peter Parker.</p>
+        <span class="tag-ha">Clássica</span>
+      </div>
+    </a>
+
+    <!-- Spider-Man: Renew Your Vows -->
+    <a href="https://www.marvel.com/comics/series/22949/spider-man-renew-your-vows-2015" target="_blank"
+      class="card-ha">
+      <div class="thumb-ha"><img src="spi.jpg" alt="Spider-Man: Renew Your Vows"></div>
+      <div class="body-ha">
+        <h3>Spider-Man: Renew Your Vows</h3>
+        <p>Peter Parker como marido e pai.</p>
+        <span class="tag-ha">Moderna</span>
+      </div>
+    </a>
+
+    <!-- Kraven's Last Hunt -->
+    <a href="https://www.marvel.com/comics/issue/1059/the-amazing-spider-man-293" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="co.jpg" alt="Kraven's Last Hunt"></div>
+      <div class="body-ha">
+        <h3>Kraven's Last Hunt</h3>
+        <p>Kraven enfrenta o Homem-Aranha em uma história sombria.</p>
+        <span class="tag-ha">Clássica</span>
+      </div>
+    </a>
+
+    <!-- Spider-Man: Life Story -->
+    <a href="https://www.marvel.com/comics/series/22443/spider-man-life-story-2019" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="tempo.jpg" alt="Spider-Man: Life Story"></div>
+      <div class="body-ha">
+        <h3>Spider-Man: Life Story</h3>
+        <p>O Homem-Aranha envelhecendo ao longo dos anos.</p>
+        <span class="tag-ha">Especial</span>
+      </div>
+    </a>
+
+    <!-- Seção HQs (continuação com mais 6) -->
+    <!-- ... itens existentes ... -->
+
+    <!-- Spider-Man: Family Business -->
+    <a href="https://www.marvel.com/comics/series/22723/spider-man-family-business-2019" target="_blank"
+      class="card-ha">
+      <div class="thumb-ha"><img src="h123134.jpg" alt="Spider-Man: Family Business"></div>
+      <div class="body-ha">
+        <h3>Spider-Man: Family Business</h3>
+        <p>Peter Parker e sua família enfrentam novos desafios.</p>
+        <span class="tag-ha">Moderna</span>
+      </div>
+    </a>
+
+    <!-- Spider-Man: Reign -->
+    <a href="https://www.marvel.com/comics/series/1469/spider-man-reign-2006" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="peef.jpg" alt="Spider-Man: Reign"></div>
+      <div class="body-ha">
+        <h3>Spider-Man: Reign</h3>
+        <p>Um futuro distópico para o Homem-Aranha.</p>
+        <span class="tag-ha">Especial</span>
+      </div>
+    </a>
+
+    <!-- Spider-Man: Blue #2 -->
+    <a href="https://www.marvel.com/comics/issue/1261/spider-man-blue-2002-2" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="hq222.jpg" alt="Spider-Man: Blue #2"></div>
+      <div class="body-ha">
+        <h3>Spider-Man: Blue #2</h3>
+        <p>Continuação da emocionante história de Peter e Gwen.</p>
+        <span class="tag-ha">Especial</span>
+      </div>
+    </a>
+
+    <!-- Spider-Man: Kraven’s Last Hunt #2 -->
+    <a href="https://www.marvel.com/comics/issue/1060/the-amazing-spider-man-294" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="utimahq.jpg" alt="Kraven’s Last Hunt #2"></div>
+      <div class="body-ha">
+        <h3>Kraven’s Last Hunt #2</h3>
+        <p>Segunda parte da sombria saga de Kraven.</p>
+        <span class="tag-ha">Clássica</span>
+      </div>
+    </a>
+
+    <!-- Spider-Man: Noir -->
+    <a href="https://www.marvel.com/comics/series/1950/spider-man-noir-2009" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="preto.jpg" alt="Spider-Man: Noir"></div>
+      <div class="body-ha">
+        <h3>Spider-Man: Noir</h3>
+        <p>Versão sombria do Homem-Aranha nos anos 30.</p>
+        <span class="tag-ha">Especial</span>
+      </div>
+    </a>
+
+    <!-- Spider-Man: Clone Saga -->
+    <a href="https://www.marvel.com/comics/series/1043/spider-man-clone-saga-1994" target="_blank" class="card-ha">
+      <div class="thumb-ha"><img src="clone saga.jpg" alt="Spider-Man: Clone Saga"></div>
+      <div class="body-ha">
+        <h3>Spider-Man: Clone Saga</h3>
+        <p>O misterioso retorno do clone do Homem-Aranha.</p>
+        <span class="tag-ha">Clássica</span>
+      </div>
+    </a>
+  
+
+  <!-- Spider-Man: Superior Spider-Man -->
+  <a href="https://www.marvel.com/comics/series/1833/superior-spider-man-2013" target="_blank" class="card-ha">
+    <div class="thumb-ha"><img src="superior.jpg" alt="Superior Spider-Man"></div>
+    <div class="body-ha">
+      <h3>Superior Spider-Man</h3>
+      <p>Doctor Octopus assume o corpo de Peter Parker.</p>
+      <span class="tag-ha">Moderna</span>
+    </div>
+  </a>
+
+  <!-- Spider-Man: The Clone Saga -->
+  <a href="https://www.marvel.com/comics/series/1043/spider-man-clone-saga-1994" target="_blank" class="card-ha">
+    <div class="thumb-ha"><img src="clone2.jpg" alt="Spider-Man: The Clone Saga"></div>
+    <div class="body-ha">
+      <h3>The Clone Saga</h3>
+      <p>O enredo que trouxe novos clones de Peter Parker.</p>
+      <span class="tag-ha">Clássica</span>
+    </div>
+  </a>
+
+  <!-- Spider-Man: Big Time -->
+  <a href="https://www.marvel.com/comics/series/1820/spider-man-big-time-2010" target="_blank" class="card-ha">
+    <div class="thumb-ha"><img src="salveqq.jpg" alt="Spider-Man: Big Time"></div>
+    <div class="body-ha">
+      <h3>Big Time</h3>
+      <p>Peter Parker enfrenta novos vilões e desafios modernos.</p>
+      <span class="tag-ha">Moderna</span>
+    </div>
+  </a>
+
+  <!-- Spider-Man: Kraven's First Hunt -->
+  <a href="https://www.marvel.com/comics/issue/1061/the-amazing-spider-man-295" target="_blank" class="card-ha">
+    <div class="thumb-ha"><img src="ligaspider.jpg" alt="Kraven's First Hunt"></div>
+    <div class="body-ha">
+      <h3>Kraven's First Hunt</h3>
+      <p>A primeira caçada de Kraven contra o Homem-Aranha.</p>
+      <span class="tag-ha">Clássica</span>
+    </div>
+  </a>
+
+  <!-- Spider-Man: Spider-Island -->
+  <a href="https://www.marvel.com/comics/series/20922/spider-island-2011" target="_blank" class="card-ha">
+    <div class="thumb-ha"><img src="ligaspider.jpg" alt="Spider-Man: Spider-Island"></div>
+    <div class="body-ha">
+      <h3>Spider-Island</h3>
+      <p>Nova York é infectada com poderes aracnídeos em massa.</p>
+      <span class="tag-ha">Evento</span>
+    </div>
+  </a>
+
+  <!-- Spider-Man: One More Day -->
+  <a href="https://www.marvel.com/comics/series/1754/spider-man-one-more-day-2007" target="_blank" class="card-ha">
+    <div class="thumb-ha"><img src="spiderone.jpg" alt="Spider-Man: One More Day"></div>
+    <div class="body-ha">
+      <h3>One More Day</h3>
+      <p>Um pacto mágico altera a vida pessoal de Peter Parker.</p>
+      <span class="tag-ha">Especial</span>
+    </div>
+  </a>
+  </div>
+  </section>
+  <footer class="nav-ha" style="margin-top:30px;">
+    <div class="container-ha" style="display:flex;justify-content:space-between;align-items:center;">
+      <span>&copy; 2025 Spider-Man Official</span>
+      <div>
+        <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a>
+    </div>
+    <style>
+      .spider-p {
+        font-family: 'Poppins', sans-serif;
+        font-size: 20px;
+        color: #d15252;
+
+        padding: 12px 20px;
+        border-radius: 12px;
+        max-width: 920px;
+        margin: 20px auto;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Pequena animação de brilho no texto */
+      .spider-p::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: rotate(45deg);
+        animation: shine 3s linear infinite;
+      }
+
+      h1 {
+        font-family: 'Bangers', cursive;
+        font-size: 70px;
+        height: auto;
+        text-align: center;
+        color: #e11d2e;
+        text-shadow:
+          6px 6px 0 #0a81d1,
+          4px 4px 0 rgba(0, 0, 0, 0.5);
+        margin: 40px;
+        animation: glow 2s infinite alternate;
+        margin-bottom: 100px;
+      }
+
+
+
+      .intro-hqs {
+
+        color: #f0f0f0;
+        padding: 30px;
+
+        max-width: 900px;
+        margin: 40px auto;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+        font-family: Arial, sans-serif;
+        margin-top: 81s0px;
+      }
+
+
+
+      /* Inicial invisível */
+      .h1,
+      .intro-hqs,
+      .spider-p,
+      .card-ha,
+      .imgavatar {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.8s ease;
+      }
+
+      /* Quando aparecer */
+      .show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+
+      .intro-hqs h2 {
+        color: #e62429;
+        text-align: center;
+        margin-bottom: 15px;
+        font-size: 2rem;
+      }
+
+      .intro-hqs p {
+        line-height: 1.6;
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+        text-align: justify;
+      }
+
+
+      .imgavatar {
+        display: block;
+        /* garante que se comporte como bloco */
+        margin: 20px auto;
+        /* centraliza horizontalmente */
+        width: 220px;
+        /* tamanho padrão */
+        height: 230px;
+        border-radius: 50%;
+        /* deixa circular */
+        border: 6px solid #ff0000;
+        /* borda vermelha */
+        object-fit: cover;
+        /* ajusta a imagem dentro do círculo */
+        box-shadow: 0 0 15px #1e90ff;
+        /* brilho azul */
+        transition: transform 0.3s, box-shadow 0.3s;
+        animation: spin 2s linear infinite;
+        margin-top: 45px;
+      }
+
+
+
+      .avatar:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px #ff0000, 0 0 40px #1e90ff;
+      }
+
+
+
+
+
+      .menu-ha.open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .burger-ha {
+        background: none;
+        border: none;
+        color: #fff;
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      .container-ha {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .section-head-ha {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .section-head-ha h2 {
+        font-size: 2rem;
+        color: #ff0000;
+        margin-bottom: 8px;
+      }
+
+      .section-head-ha p {
+        font-size: 1rem;
+        opacity: 0.8;
+      }
+
+      .grid-ha {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 06px;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 00x;
+      }
+
+      .card-ha {
+        background: #faf8f8;
+        border-radius: 15px;
+        overflow: hidden;
+        text-decoration: none;
+        color: #2b3c9b;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        width: 220px;
+        box-shadow: 0 5px 10px rgba(255, 0, 0, .3);
+        box-sizing: border-box;
+        border: 1px solid #ff0000;
+
+        box-sizing: border-box;
+        border: 1px solid #ff0000;
+        margin: 20px;
+
+      }
+
+      .card-ha:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(255, 0, 0, .5);
+      }
+
+      .thumb-ha img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+      }
+
+      .body-ha {
+        padding: 12px;
+      }
+
+      .body-ha h3 {
+        margin: 10px 0 6px;
+        font-size: 1.1rem;
+        color: #ff0000;
+      }
+
+      .body-ha p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+        opacity: 0.85;
+      }
+
+      .tag-ha {
+        display: inline-block;
+        padding: 4px 10px;
+        background: #ff0000;
+        border-radius: 12px;
+        font-size: 0.8rem;
+      }
+
+      /* Responsivo */
+      @media (max-width: 768px) {
+        .thumb-ha img {
+          height: 250px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .thumb-ha img {
+          height: 200px;
+        }
+
+        .body-ha h3 {
+          font-size: 1rem;
+        }
+
+        .body-ha p {
+          font-size: 0.8rem;
+        }
+      }
+
+
+
+
+
+      /* Animação de brilho */
+      @keyframes glow {
+        0% {
+          text-shadow: 2px 2px 0 #0a81d1, 4px 4px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        50% {
+          text-shadow: 2px 2px 8px #0a81d1, 4px 4px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        100% {
+          text-shadow: 2px 2px 0 #0a81d1, 4px 4px 0 rgba(0, 0, 0, 0.5);
+        }
+      }
+    </style>
+  </footer>
+
+
+  <script>
+    // 1️⃣ Fade-in quando os elementos aparecem na tela
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.h1, .intro-hqs, .spider-p, .card-ha, .imgavatar')
+      .forEach(el => observer.observe(el));
+
+    // 2️⃣ Efeito de brilho e zoom ao passar o mouse nos cards
+    document.querySelectorAll('.card-ha').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-10px) scale(1.05)';
+        card.style.boxShadow = '0 15px 30px rgba(255,0,0,0.7)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+      });
+    });
+
+    // 3️⃣ Teia animada de fundo
+    const canvas = document.createElement('canvas');
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '-1';
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function drawWeb() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 1;
+
+      let step = 80;
+      for (let x = 0; x < canvas.width; x += step) {
+        for (let y = 0; y < canvas.height; y += step) {
+          ctx.beginPath();
+          ctx.arc(x, y, 2, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (x + step < canvas.width) {
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + step, y);
+            ctx.stroke();
+          }
+          if (y + step < canvas.height) {
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x, y + step);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(drawWeb);
+    }
+
+    drawWeb();
+
+    // 4️⃣ Responsividade do canvas
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+
+
+</body>
+
+</html>

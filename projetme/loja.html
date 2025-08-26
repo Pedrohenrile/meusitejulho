@@ -1,0 +1,438 @@
+<!-- loja.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja - Spider-Man Official</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    /* Loja */
+    .section-head {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .section-head h2 {
+      font-size: 2.2rem;
+      color: #e62429;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .card {
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+    }
+    .card img {
+      width: 100%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .card:hover img {
+      transform: scale(1.08);
+    }
+    .body {
+      padding: 15px;
+      text-align: center;
+    }
+    .tag {
+      background: #e62429;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 14px;
+      color: white;
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      padding: 15px 20px;
+      margin-top: 400px;
+      text-align: center;
+    }
+    footer a {
+      color: #e62429;
+      margin: 0 8px;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+
+  
+
+  <style>
+   
+
+    
+
+    .section-head h2 {
+      font-size: 2.4rem;
+      color: #e60023;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 40px;
+    }
+
+    .community-grid {
+
+      
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .community-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+      transform: scale(1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .community-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(255,0,50,0.8);
+    }
+
+    .community-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.8);
+      transition: filter 0.3s ease;
+    }
+
+    .community-card:hover img {
+      filter: brightness(1);
+    }
+
+    .community-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 15px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.8));
+      text-align: center;
+    }
+
+    .community-info h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .community-info span {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #e60023;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      background: #111;
+      color: #aaa;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #e60023;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <style>
+    :root{
+      --red:#e53935;
+      --dark-red:#b71c1c;
+      --blue:#0b5482;
+      --bg:#08121a;
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.03);
+      --accent:#ffd54f;
+      --radius:14px;
+      --nav-height:72px;
+      --transition: all 300ms cubic-bezier(.2,.9,.2,1);
+    }
+    header{
+      position:relative;
+      height:var(--nav-height);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding:12px 20px;
+      backdrop-filter: blur(6px) saturate(120%);
+      background: linear-gradient(180deg, var(--glass), var(--glass-2));
+      border-radius:0 0 18px 18px;
+      box-shadow: 0 6px 30px rgba(2,6,12,0.55), inset 0 1px 0 rgba(255,255,255,0.02);
+      margin:18px;
+      z-index:10;
+    }
+
+    .brand{display:flex;align-items:center;gap:14px;cursor:pointer;text-decoration:none;color:inherit}
+    .logo-wrap{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--dark-red));box-shadow: 0 6px 18px rgba(229,57,53,0.18), 0 2px 0 rgba(255,255,255,0.03) inset;transform:rotate(-6deg);}
+    .logo-svg{width:34px;height:34px}
+    .brand h1{font-size:18px;letter-spacing:0.6px}
+    .brand p{font-size:12px;opacity:0.9;margin-top:2px}
+
+    nav{display:flex;align-items:center;gap:18px;}
+    .nav-links{display:flex;gap:12px;background:transparent;padding:10px;border-radius:12px;align-items:center}
+    .nav-links a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px;--hover: rgba(255,255,255,0.04);transition: var(--transition);}
+    .nav-links a:hover{background:var(--hover);transform:translateY(-3px)}
+    .cta{background: linear-gradient(90deg,var(--accent),#ffd27a);color:#08121a;padding:8px 12px;border-radius:10px;font-weight:700;box-shadow:0 6px 20px rgba(255,213,79,0.12);}
+
+    .menu-btn{width:52px;height:52px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;transition: var(--transition);margin-left:6px;}
+    .burger{width:22px;height:18px;position:relative;display:block}
+    .burger span{position:absolute;left:0;right:0;height:3px;border-radius:6px;background:linear-gradient(90deg,#fff,#ffd7a8);transition:var(--transition)}
+    .burger span:nth-child(1){top:0}
+    .burger span:nth-child(2){top:7.5px}
+    .burger span:nth-child(3){bottom:0}
+
+    .menu-btn[aria-expanded="true"] .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+    .menu-btn[aria-expanded="true"] .burger span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .menu-btn[aria-expanded="true"] .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+    .menu-panel{position:fixed;inset:0;padding:28px;background:linear-gradient(180deg, rgba(2,6,12,0.95), rgba(4,16,26,1));backdrop-filter: blur(6px);opacity:0;pointer-events:none;transition:var(--transition);z-index:999;}
+    .menu-panel.open{opacity:1;pointer-events:auto;     menu-panel{position:fixed;inset:0;padding:28px;background:linear-gradient(180deg, rgba(2,6,12,0.95), rgba(4,16,26,1));backdrop-filter: blur(6px);opacity:0;pointer-events:none;transition:var(--transition);z-index:999;}
+    .menu-panel.open{opacity:1;pointer-events:auto}}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:920px;margin:60px auto}
+    .menu-item{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;display:flex;gap:12px;align-items:center;border:1px solid rgba(255,255,255,0.03);transition:var(--transition);}
+    .menu-item:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(2,6,12,0.55)}
+    .menu-item svg{width:40px;height:40px;flex-shrink:0}
+    .menu-item h3{font-size:16px;margin-bottom:4px}
+    .menu-item p{font-size:13px;opacity:0.8}
+
+    @media (max-width:900px){.nav-links{display:none}}
+    @media (min-width:901px){.menu-btn{display:none}.menu-panel{display:none}}
+
+    .spider-web{position:absolute;right:12px;top:calc(var(--nav-height) + 6px);opacity:0.08;transform:rotate(12deg);pointer-events:none;filter:blur(0.2px)}
+
+    a:focus, button:focus{outline:3px solid rgba(255,213,79,0.12);outline-offset:3px}
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="index.html">
+      <div class="logo-wrap">
+        <svg class="logo-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2c-.8 0-1.6.1-2.4.4l-.3.1.8 1.6c.4-.1.9-.1 1.4-.1 2.7 0 4.6 1.7 5.2 3.8.6 2.1-.1 4-.7 4.9-.4.6-1 1.1-1.6 1.4l1.3 1.6c1.4-.8 2.6-2 3.4-3.6 1.6-3.2.1-7.2-3.1-8.8C17.8 2.6 14.9 2 12 2z" fill="#fff" opacity="0.95"/>
+        </svg>
+      </div>
+      <div>
+<h2>Spider-Man</h2>
+   
+      </div>
+    </a>
+
+    <nav>
+      <div class="nav-links">
+        <a href="index.html">Inicio</a>
+        <a href="peronagens.html">Personagens</a>
+        <a href="quadrinhos.html">HQs</a>
+        <a href="filmes.html">Filmes</a>
+        <a href="loja.html" class="cta">Loja</a>
+        <a href="jogos.html">Jogos</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false">
+        <span class="burger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </nav>
+    <svg class="spider-web" width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.9" stroke="#fff" stroke-width="0.7"><circle cx="110" cy="110" r="100" stroke-opacity="0.08" /></g></svg>
+  </header>
+
+  <div id="menuPanel" class="menu-panel">
+    <div class="menu-grid">
+         <a class="menu-item" href="index.html"><h3>Voltar ao início</h3></a>
+      <a class="menu-item" href="peronagens.html"><h3>Personagens</h3></a>
+      <a class="menu-item" href="quadrinhos.html"><h3>HQs</h3></a>
+      <a class="menu-item" href="filmes.html"><h3>Filmes</h3></a>
+      <a class="menu-item" href="loja.html"><h3>Loja</h3></a>
+      <a class="menu-item" href="jogos.html"><h3>Jogos</h3></a>
+   
+    </div>
+  </div>
+
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const menuPanel = document.getElementById('menuPanel');
+    const conteudo = document.getElementById('conteudo');
+
+    function openMenu(){
+      menuBtn.setAttribute('aria-expanded','true');
+      menuPanel.classList.add('open');
+      conteudo.style.display = 'none';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu(){
+      menuBtn.setAttribute('aria-expanded','false');
+      menuPanel.classList.remove('open');
+      conteudo.style.display = '';
+      document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', ()=>{
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      if(expanded) closeMenu(); else openMenu();
+    });
+
+    document.addEventListener('keydown',(e)=>{ if(e.key === 'Escape') closeMenu(); });
+  </script>
+
+
+
+
+
+
+
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2>🕸 Loja Oficial do Spider-Man 🕷</h2>
+        <p>Produtos exclusivos do universo do Homem-Aranha</p>
+      </div>
+
+      <div class="grid">
+        <!-- Produto 1 -->
+        <div class="card">
+          <a href="https://www.amazon.com.br/s?k=camiseta+homem+aranha" target="_blank">
+            <img src="camisa.jpg" alt="Camiseta Homem-Aranha">
+          </a>
+          <div class="body">
+            <h3>Camiseta Homem-Aranha</h3>
+            <span class="tag">R$ 79,90</span>
+          </div>
+        </div>
+
+        <!-- Produto 2 -->
+        <div class="card">
+          <a href="https://www.amazon.com.br/s?k=action+figure+spider+man" target="_blank">
+            <img src="briquedi.jpg" alt="Action Figure Spider-Man">
+          </a>
+          <div class="body">
+            <h3>Action Figure Spider-Man</h3>
+            <span class="tag">R$ 149,90</span>
+          </div>
+        </div>
+
+        <!-- Produto 3 -->
+        <div class="card">
+          <a href="https://www.amazon.com.br/s?k=hq+homem+aranha" target="_blank">
+            <img src="hqcompra.jpg" alt="HQ Amazing Spider-Man #1">
+          </a>
+          <div class="body">
+            <h3>HQ Amazing Spider-Man #1</h3>
+            <span class="tag">R$ 19,90</span>
+          </div>
+        </div>
+
+        <!-- Produto 4 -->
+        <div class="card">
+          <a href="https://www.amazon.com.br/s?k=poster+homem+aranha" target="_blank">
+            <img src="spiderverse.jpg" alt="Poster Spider-Verse">
+          </a>
+          <div class="body">
+            <h3>Poster Spider-Verse</h3>
+            <span class="tag">R$ 39,90</span>
+          </div>
+        </div>
+
+        <!-- Produto 5 -->
+        <div class="card">
+          <a href="https://www.amazon.com.br/s?k=miles+morales+boneco" target="_blank">
+            <img src="bonecomiles.jpg" alt="Boneco Miles Morales">
+          </a>
+          <div class="body">
+            <h3>Boneco Miles Morales</h3>
+            <span class="tag">R$ 129,90</span>
+          </div>
+        </div>
+
+        <!-- Produto 6 -->
+        <div class="card">
+          <a href="https://www.amazon.com.br/s?k=caneca+homem+aranha" target="_blank">
+            <img src="caneca.jpg" alt="Caneca Homem-Aranha">
+          </a>
+          <div class="body">
+            <h3>Caneca Homem-Aranha</h3>
+            <span class="tag">R$ 29,90</span>
+          </div>
+        </div>
+
+        <!-- Produto 7 -->
+        <div class="card">
+          <a href="https://www.amazon.com.br/s?k=chaveiro+homem+aranha" target="_blank">
+            <img src="chaveuiro.jpg" alt="Chaveiro Spider-Man">
+          </a>
+          <div class="body">
+            <h3>Chaveiro Spider-Man</h3>
+            <span class="tag">R$ 14,90</span>
+          </div>
+        </div>
+
+        <!-- Produto 8 -->
+        <div class="card">
+          <a href="https://www.amazon.com.br/s?k=luminaria+homem+aranha" target="_blank">
+            <img src="iluminiaria.jpg" alt="Luminária Spider-Man">
+          </a>
+          <div class="body">
+            <h3>Luminária Spider-Man</h3>
+            <span class="tag">R$ 99,90</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <span>&copy; 2025 Spider-Man Official</span><br>
+      <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a>
+    </div>
+  </footer>
+</body>
+</html>
